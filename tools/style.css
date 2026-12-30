@@ -1,0 +1,20 @@
+@font-face{font-family:V;src:url(vazirmatn.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;font-family:V;background:#010B08;color:#ECFBF5}
+.card{position:relative;width:1080px;height:1350px;padding:120px 96px;display:flex;flex-direction:column;justify-content:center;gap:40px;
+background:radial-gradient(900px 700px at 85% 10%,rgba(24,240,168,.18),transparent 60%),radial-gradient(800px 600px at 10% 95%,rgba(30,214,230,.13),transparent 60%),#010B08;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(24,240,168,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(24,240,168,.05) 1px,transparent 1px);background-size:60px 60px}
+.card>*{position:relative}
+.kick{font-size:54px;font-weight:800;color:#18F0A8}
+h1{font-size:104px;line-height:1.35;font-weight:900}
+h2{font-size:84px;line-height:1.4;font-weight:900}
+p,.sub{font-size:46px;line-height:1.8;color:#B3CFC4;font-weight:500}
+.num{width:150px;height:150px;border-radius:40px;background:linear-gradient(135deg,#18F0A8,#1ED6E6);color:#010B08;font-size:96px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.vs{display:flex;flex-direction:column;gap:36px}
+.vs div{border-radius:36px;padding:44px 52px;font-size:62px;font-weight:800;line-height:1.5}
+.vs span{display:block;font-size:36px;font-weight:600;margin-bottom:12px}
+.old{background:rgba(255,255,255,.05);color:#7C9C90;border:2px solid rgba(255,255,255,.08)}
+.new{background:rgba(24,240,168,.12);border:3px solid #18F0A8}.new span{color:#18F0A8}
+.biglogo{width:260px;height:260px;border-radius:60px}
+.url{color:#18F0A8;font-weight:700}
+.foot{position:absolute;bottom:64px;left:96px;right:96px;display:flex;align-items:center;gap:20px;font-size:34px;color:#7C9C90;direction:ltr}
+.foot img{width:64px;height:64px;border-radius:16px}.foot .pg{margin-left:auto}

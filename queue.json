@@ -1,0 +1,24 @@
+{
+ "account": "17841479886108038",
+ "connection_id": "02a7ac47-2b7e-8882-b91f-b09a91730e44",
+ "posts": [
+  {
+   "id": "p3",
+   "status": "published",
+   "date": "2026-12-30",
+   "media_id": "18101001920668962"
+  },
+  {
+   "id": "p1",
+   "status": "ready"
+  },
+  {
+   "id": "p2",
+   "status": "ready"
+  },
+  {
+   "id": "p4",
+   "status": "ready"
+  }
+ ]
+}

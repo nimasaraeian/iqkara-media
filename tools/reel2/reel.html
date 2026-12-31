@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:V;src:url(vazirmatn.woff2)}
+*{margin:0;box-sizing:border-box}
+html{overflow:hidden}body{position:relative;contain:paint;width:1080px;height:1920px;overflow:hidden;font-family:V;background:#010907;color:#F1FBF7}
+:root{--g:#18F0A8;--c:#1ED6E6;--mut:#9DB9AE;--bad:#FF5C5C;--warn:#FFB547}
+#bg{position:absolute;inset:0;background:linear-gradient(180deg,#03140F,#010806)}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.55}
+#b1{width:900px;height:900px;background:rgba(24,240,168,.35)}
+#b2{width:800px;height:800px;background:rgba(30,214,230,.25)}
+#b3{width:900px;height:900px;background:rgba(255,70,70,.0)}
+#dots{position:absolute;inset:-100px;background-image:radial-gradient(rgba(24,240,168,.18) 2px,transparent 2px);background-size:54px 54px}
+#stage{position:absolute;inset:0;transform-origin:50% 45%}
+.sc{position:absolute;left:0;right:0;top:210px;bottom:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+#grain{position:absolute;inset:-200px;background:url(noise.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 50%,rgba(0,0,0,.75));pointer-events:none}
+#flash{position:absolute;inset:0;background:var(--bad);opacity:0;mix-blend-mode:screen}
+#sub{position:absolute;left:80px;right:80px;top:1400px;text-align:center;font-size:52px;font-weight:800;line-height:1.6;text-shadow:0 4px 24px rgba(0,0,0,.8)}
+#sub span{display:inline-block;opacity:0;margin:0 7px}
+#wm{position:absolute;top:110px;left:90px;display:flex;align-items:center;gap:16px;direction:ltr;font-size:36px;font-weight:800;opacity:.9}
+#wm img{width:64px;height:64px;border-radius:16px;box-shadow:0 0 30px rgba(24,240,168,.4)}
+.lbl{font-size:44px;font-weight:800;color:var(--g);letter-spacing:2px}
+/* s1 */
+#clock{position:relative;width:600px;height:600px;display:flex;align-items:center;justify-content:center}
+#clock svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#clock .t{font-size:190px;font-weight:900;direction:ltr;letter-spacing:4px;text-shadow:0 0 80px rgba(24,240,168,.45)}
+#day{font-size:80px;font-weight:900;margin-bottom:40px}
+/* cards */
+.card{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:2px solid rgba(255,255,255,.12);border-radius:48px;padding:56px 60px;box-shadow:0 50px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1)}
+#bank{width:860px;text-align:center}
+#bank .n{font-size:170px;font-weight:900;color:var(--g);line-height:1.1;margin:24px 0;text-shadow:0 0 60px rgba(24,240,168,.35)}
+#bank .u{font-size:46px;color:var(--mut);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:14px;font-size:40px;font-weight:800;padding:16px 38px;border-radius:99px;margin-top:40px}
+.pill.ok{background:rgba(24,240,168,.14);color:var(--g);border:2px solid rgba(24,240,168,.4)}
+/* s3 cheques */
+#chq{position:relative;width:860px;height:830px}
+.cq{position:absolute;left:0;right:0;height:180px;border-radius:36px;background:linear-gradient(135deg,#2A1414,#1B0E0E);border:2px solid rgba(255,92,92,.45);display:flex;align-items:center;justify-content:space-between;padding:0 50px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.cq b{font-size:50px;font-weight:900}.cq s{text-decoration:none;font-size:36px;color:#D9A5A5;font-weight:600;display:block}
+.cq .a{font-size:60px;font-weight:900;color:var(--bad);direction:rtl}
+#tot{font-size:56px;font-weight:900;margin-top:20px;color:var(--bad)}
+/* s4 chart */
+#chart{width:880px;height:860px;position:relative}
+#zero{position:absolute;left:0;right:0;top:520px;height:3px;background:rgba(255,255,255,.35)}
+#zero:after{content:"صفر";position:absolute;right:0;top:-56px;font-size:32px;color:var(--mut)}
+.bar{position:absolute;width:200px;border-radius:24px;display:flex;justify-content:center}
+.bar span{position:absolute;font-size:38px;font-weight:800;white-space:nowrap}
+.bar.pos{background:linear-gradient(0deg,rgba(24,240,168,.35),var(--g));bottom:380px}
+.bar.neg{background:linear-gradient(180deg,rgba(255,92,92,.35),var(--bad));top:523px}
+#def{position:absolute;top:30px;left:0;right:0;text-align:center;font-size:62px;font-weight:900;color:var(--bad)}
+#def small{display:block;font-size:34px;color:var(--mut);font-weight:600}
+/* s5 phone */
+#phone{width:600px;height:1080px;border-radius:90px;background:#05100D;border:14px solid #1d2a26;box-shadow:0 0 0 3px #33443f,0 80px 160px rgba(0,0,0,.7),0 0 140px rgba(24,240,168,.22);position:relative;overflow:hidden;padding:120px 36px 0}
+#phone:before{content:"";position:absolute;top:26px;left:50%;width:180px;height:46px;margin-left:-90px;border-radius:30px;background:#000}
+.ph-h{display:flex;align-items:center;gap:18px;direction:ltr;font-size:38px;font-weight:800;margin-bottom:40px}
+.ph-h img{width:70px;height:70px;border-radius:18px}
+.nt{border-radius:36px;padding:30px 32px;margin-bottom:26px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.1)}
+.nt h4{font-size:38px;font-weight:900;margin-bottom:8px}.nt div{font-size:31px;color:var(--mut);line-height:1.55}
+.nt.alert{background:linear-gradient(135deg,rgba(255,181,71,.18),rgba(255,92,92,.10));border-color:rgba(255,181,71,.6)}
+.nt.alert h4{color:var(--warn)}
+.mini{display:flex;align-items:flex-end;gap:16px;height:200px;direction:ltr;padding:20px 10px 0}
+.mini i{flex:1;border-radius:12px;background:var(--g)}
+/* s6 */
+#todo{width:880px;display:flex;flex-direction:column;gap:34px}
+.td{display:flex;align-items:center;gap:34px;font-size:56px;font-weight:800;padding:40px 46px;border-radius:40px;background:linear-gradient(135deg,rgba(24,240,168,.14),rgba(30,214,230,.05));border:2px solid rgba(24,240,168,.45)}
+.td b{flex:none;width:96px;height:96px;border-radius:30px;background:var(--g);color:#02100B;display:flex;align-items:center;justify-content:center;font-size:58px}
+#h6{font-size:84px;font-weight:900;margin-bottom:60px;text-align:center;line-height:1.35}
+#h6 em{font-style:normal;color:var(--g)}
+/* s7 */
+#lg{width:330px;height:330px;border-radius:86px;box-shadow:0 0 0 22px rgba(24,240,168,.06),0 0 0 50px rgba(24,240,168,.03),0 0 160px rgba(24,240,168,.5)}
+#w7{font-size:130px;font-weight:900;direction:ltr;margin-top:60px;letter-spacing:2px}
+#t7{font-size:58px;font-weight:800;color:var(--g);margin-top:6px}
+#u7{margin-top:60px;font-size:58px;font-weight:900;color:#02100B;background:linear-gradient(270deg,var(--g),var(--c));padding:26px 80px;border-radius:99px;direction:ltr;box-shadow:0 20px 70px rgba(24,240,168,.45)}
+#n7{margin-top:36px;font-size:38px;color:var(--mut);font-weight:600}
+.sweep{position:absolute;top:-20%;bottom:-20%;width:260px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-18deg)}
+</style></head><body dir="rtl">
+<div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div><div id="dots"></div></div>
+<div id="stage">
+ <div class="sc" id="s1"><div id="day">شنبه</div><div id="clock"><svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="300" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/><circle id="ring" cx="320" cy="320" r="300" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="1885" stroke-dashoffset="1885"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#18F0A8"/><stop offset="1" stop-color="#1ED6E6"/></linearGradient></defs></svg><div class="t" id="ct">۰۸:۰۰</div></div></div>
+ <div class="sc" id="s2"><div class="card" id="bank"><div class="lbl">موجودی بانک (مثلاً)</div><div class="n" id="bn">۰</div><div class="u">میلیون تومان</div><div class="pill ok" id="calm">● همه‌چیز آرام است</div></div></div>
+ <div class="sc" id="s3"><div class="lbl" style="color:var(--bad)">چک‌های پرداختیِ هفتهٔ بعد (مثلاً)</div><div id="chq"></div><div id="tot">جمع: <span id="tn">۰</span> میلیون</div></div>
+ <div class="sc" id="s4"><div id="chart"><div id="def">کسری هفتهٔ بعد: ۸۰ میلیون<small>(مثال فرضی)</small></div><div id="zero"></div>
+   <div class="bar pos" id="x1" style="left:620px"><span style="top:-60px">این هفته</span></div>
+   <div class="bar neg" id="x2" style="left:340px"><span style="bottom:-60px;color:var(--bad)">هفتهٔ بعد</span></div>
+   <div class="bar pos" id="x3" style="left:60px;opacity:.35"><span style="top:-60px">دو هفته بعد</span></div></div></div>
+ <div class="sc" id="s5"><div id="phone"><div class="ph-h"><img src="logo.png">iQkara</div>
+   <div class="nt alert" id="n1"><h4>⚠️ هشدار نقدینگی</h4><div>هفتهٔ بعد حدود ۸۰ میلیون کسری دارید. ۴ چک پرداختی سررسید می‌شود.</div></div>
+   <div class="nt" id="n2"><h4>طلب‌های قابل پیگیری</h4><div>۲ مشتری بدهی سررسیدگذشته دارند.</div></div>
+   <div class="nt" id="n3"><h4>نقدینگی هفته به هفته</h4><div class="mini"><i style="height:70%"></i><i style="height:18%;background:var(--bad)"></i><i style="height:55%"></i><i style="height:80%"></i></div></div>
+ </div></div>
+ <div class="sc" id="s6"><div id="h6">یک هفته <em>وقت</em> دارید</div><div id="todo">
+   <div class="td" id="d1"><b>✓</b>پیگیری طلب از مشتری‌ها</div><div class="td" id="d2"><b>✓</b>جابه‌جایی یک پرداخت</div><div class="td" id="d3"><b>✓</b>تصمیم، یک هفته زودتر</div></div></div>
+ <div class="sc" id="s7"><img id="lg" src="logo.png"><div id="w7">iQkara</div><div id="t7">دستیار هوشمند مدیر</div><div id="u7">iqkara.ir</div><div id="n7">روی همان حسابداری فعلی شما</div></div>
+</div>
+<div id="flash"></div><div id="grain"></div><div id="vig"></div>
+<div id="wm"><img src="logo.png">iQkara</div>
+<div id="sub"></div>
+<script>
+const $=id=>document.getElementById(id);
+const C=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,a,b)=>C((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const cheques=[["سه‌شنبه","۱۲۰ میلیون"],["چهارشنبه","۱۵۰ میلیون"],["پنج‌شنبه","۹۰ میلیون"],["شنبه","۱۸۰ میلیون"]];
+$('chq').innerHTML=cheques.map((c,i)=>`<div class="cq" id="q${i}"><div><b>چک پرداختی</b><s>سررسید: ${c[0]}</s></div><div class="a">${c[1]}</div></div>`).join('');
+let LINES=[],SUBS=[];
+window.setup=(lines)=>{LINES=lines;};
+function sub(i,t,dur){const el=$('sub');if(el.dataset.i!=i){el.dataset.i=i;el.innerHTML=LINES[i].split(' ').map(w=>`<span>${w}</span>`).join('');}
+ const sp=el.children,n=sp.length,start=.25,end=dur-.6;
+ for(let k=0;k<n;k++){const at=start+(end-start-.4)*k/n;const p=eo(P(t,at,at+.3));const out=1-P(t,dur-.35,dur);sp[k].style.opacity=p*out;sp[k].style.transform=`translateY(${(1-p)*24}px)`;}}
+window.R=(s,t,dur,G)=>{
+ // background (global time)
+ $('b1').style.transform=`translate(${520+Math.sin(G*.21)*160}px,${-200+Math.cos(G*.17)*140}px)`;
+ $('b2').style.transform=`translate(${-300+Math.cos(G*.13)*180}px,${1200+Math.sin(G*.19)*160}px)`;
+ const red=s==3?P(t,.5,1.5)*(1-P(t,dur-.6,dur)):s==2?P(t,2,dur)*.5:0;
+ $('b3').style.background=`rgba(255,70,70,${.45*red})`;$('b3').style.transform=`translate(${100}px,${400+Math.sin(G*.3)*80}px)`;
+ $('dots').style.transform=`translate(${(G*9)%54}px,${(G*14)%54}px)`;
+ $('grain').style.transform=`translate(${(Math.floor(G*30)*137)%200-100}px,${(Math.floor(G*30)*89)%200-100}px)`;
+ // camera
+ const z=1+.07*t/dur; let sx=0,sy=0;
+ if(s==3){const k=P(t,1.3,1.4)*(1-P(t,1.4,2.1));sx=Math.sin(t*90)*22*k;sy=Math.cos(t*70)*16*k;$('flash').style.opacity=.35*k;}else $('flash').style.opacity=0;
+ $('stage').style.transform=`translate(${sx}px,${sy}px) scale(${z}) rotate(${(s%2?1:-1)*.6*t/dur}deg)`;
+ document.querySelectorAll('.sc').forEach((e,i)=>e.style.opacity=0);
+ const el=$('s'+(s+1));const fin=eo(P(t,0,.45)),fout=1-P(t,dur-.4,dur);el.style.opacity=fin*fout;
+ el.style.filter=`blur(${(1-fin)*14+(1-fout)*10}px)`;
+ $('wm').style.opacity=s==6?0:.9;
+ sub(s,t,dur);
+ if(s==0){const p=P(t,.2,dur-.5);$('ring').style.strokeDashoffset=1885*(1-eio(p));const sec=Math.floor(p*59);$('ct').textContent=fa('08:00');$('day').style.transform=`translateY(${(1-eo(P(t,0,.8)))*60}px)`;$('day').style.opacity=eo(P(t,0,.8));
+   $('clock').style.transform=`scale(${.9+.1*eo(P(t,0,1))})`;}
+ if(s==1){const p=eo(P(t,.3,2.6));$('bn').textContent=fa(Math.round(320*p));$('bank').style.transform=`translateY(${(1-eo(P(t,0,.8)))*120}px)`;$('calm').style.opacity=P(t,2.6,3.1);$('calm').style.transform=`scale(${1+.04*Math.sin(t*4)})`;}
+ if(s==2){let tot=0;const vals=[120,150,90,180];cheques.forEach((c,i)=>{const at=.5+i*.75;const p=back(P(t,at,at+.55));const q=$('q'+i);q.style.top=(i*200+20)+'px';q.style.opacity=P(t,at,at+.2);
+   q.style.transform=`translateX(${(1-p)*900}px) rotate(${(1-p)*14+(i%2?1.2:-1.2)}deg)`;if(t>at+.3)tot+=vals[i];});$('tn').textContent=fa(tot);}
+ if(s==3){const a=eo(P(t,.2,1)),b=eo(P(t,.9,1.6)),c=eo(P(t,1.6,2.3));$('x1').style.height=(300*a)+'px';$('x2').style.height=(180*b)+'px';$('x3').style.height=(220*c)+'px';
+   $('def').style.opacity=P(t,1.5,2);$('def').style.transform=`scale(${1+.05*Math.sin(t*6)*P(t,1.5,2)})`;}
+ if(s==4){const p=eo(P(t,0,1.1));$('phone').style.transform=`perspective(1600px) translateY(${(1-p)*900}px) rotateX(${(1-p)*25}deg) rotateY(${-6+6*p+Math.sin(t*.8)*2}deg)`;
+   [['n1',1.0],['n2',2.2],['n3',3.2]].forEach(([id,at])=>{const q=back(P(t,at,at+.5));$(id).style.opacity=P(t,at,at+.2);$(id).style.transform=`translateY(${(1-q)*-80}px) scale(${.92+.08*q})`;});}
+ if(s==5){$('h6').style.opacity=eo(P(t,0,.6));$('h6').style.transform=`translateY(${(1-eo(P(t,0,.7)))*50}px)`;
+   ['d1','d2','d3'].forEach((id,i)=>{const at=.9+i*1.2;const q=back(P(t,at,at+.5));$(id).style.opacity=P(t,at,at+.2);$(id).style.transform=`translateX(${(1-q)*-160}px)`;});}
+ if(s==6){const p=back(P(t,0,1));$('lg').style.transform=`scale(${.5+.5*p}) rotate(${(1-p)*-12}deg)`;$('lg').style.opacity=P(t,0,.3);
+   [['w7',.6],['t7',.9],['u7',1.3],['n7',1.6]].forEach(([id,at])=>{const q=eo(P(t,at,at+.5));$(id).style.opacity=q;$(id).style.transform=`translateY(${(1-q)*40}px)`;});}
+};
+</script></body></html>

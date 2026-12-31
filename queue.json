@@ -61,6 +61,21 @@
    "permalink": "https://www.instagram.com/reel/DhmwbUVvfrK/",
    "link": "iqkara.ir/smart-factory-management",
    "counts_toward_daily": false
+  },
+  {
+   "id": "p5",
+   "status": "ready",
+   "link": "iqkara.ir/manager-dashboard"
+  },
+  {
+   "id": "p6",
+   "status": "ready",
+   "link": "iqkara.ir/guides/distribution-receivables-management"
+  },
+  {
+   "id": "p7",
+   "status": "ready",
+   "link": "iqkara.ir/guides/chatgpt-vs-ai-manager"
   }
  ]
 }

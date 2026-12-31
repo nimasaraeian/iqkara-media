@@ -15,6 +15,11 @@
 - نوع‌ها: cover، q، stat، list، vs، cta (توضیح بالای tools/make.py؛ نمونهٔ کامل posts/p1.json).
 - اگر make.py «OVERFLOW» گفت، متن را کوتاه کن.
 
+## استوری (از ۱۰ دی)
+- هر پست یک استوری هم دارد: فیلد `"story": [تیتر ترغیب‌کننده با *هایلایت*, یک خط زیر آن, دعوت به عمل]` در posts/<id>.json → `python3 tools/story.py <id>` → ig/<id>_story.jpg.
+- متن استوری کوتاه، سؤالی یا کنجکاوکننده («جواب … را می‌دانید؟»)، و دعوت به دیدن پست / ذخیره / فرستادن برای همکار. لینک‌استیکر با API ممکن نیست.
+- انتشار بعد از خود پست، با Zapier `instagram_for_business_make_api_mutating_request`: POST graph.facebook.com/v21.0/<account>/media با image_url و media_type=STORIES → id، بعد POST …/media_publish با creation_id. story_id را در queue.json بنویس.
+
 ## موضوع‌های بعدی (به ترتیب؛ بعد از استفاده خط بزن)
 1. ~~چک‌های هفتهٔ بعد: چرا مدیر باید هر شنبه نمای نقدینگی هفته به هفته را ببیند
 2. سود روی کاغذ، پول در حساب نیست: فرق سود و نقدینگی با مثال فرضی

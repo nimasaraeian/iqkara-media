@@ -10,15 +10,27 @@
   },
   {
    "id": "p1",
-   "status": "ready"
+   "status": "published",
+   "date": "2026-12-31",
+   "time": "10:33",
+   "media_id": "18118049378185970",
+   "story_id": "18102632612676350"
   },
   {
    "id": "p2",
-   "status": "ready"
+   "status": "published",
+   "date": "2026-12-31",
+   "time": "10:33",
+   "media_id": "18237239101330174",
+   "story_id": "18091718123710350"
   },
   {
    "id": "p4",
-   "status": "ready"
+   "status": "published",
+   "date": "2026-12-31",
+   "time": "10:33",
+   "media_id": "18175690570463880",
+   "story_id": "18243352105324828"
   }
  ]
 }

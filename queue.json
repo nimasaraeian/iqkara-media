@@ -36,7 +36,7 @@
    "id": "reel-factory",
    "type": "reel",
    "file": "video/factory-cinematic.mp4",
-   "status": "published",
+   "status": "replaced",
    "date": "2026-12-31",
    "time": "11:16",
    "media_id": "18107977640047584",
@@ -45,7 +45,22 @@
    "counts_toward_daily": false,
    "cover": "video/covers/factory-cinematic.jpg",
    "photo": "pexels 1145434",
-   "cover_set": "manual in app (Nima)"
+   "cover_set": "manual in app (Nima)",
+   "note": "بدون کاور؛ نسخهٔ با کاور جایش منتشر شد — نیما در اپ حذفش کند"
+  },
+  {
+   "id": "reel-factory-v2",
+   "type": "reel",
+   "file": "video/factory-cinematic.mp4",
+   "cover": "video/covers/factory-cinematic.jpg",
+   "photo": "pexels 1145434",
+   "status": "published",
+   "date": "2026-12-31",
+   "time": "11:39",
+   "media_id": "18106188359399298",
+   "permalink": "https://www.instagram.com/reel/DhmwbUVvfrK/",
+   "link": "iqkara.ir/smart-factory-management",
+   "counts_toward_daily": false
   }
  ]
 }

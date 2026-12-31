@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Designed reel cover (no video frame), 1080x1920; all text inside the 1080x1440 grid crop (y 240-1680).
 Usage: design.py <out.jpg> "<tag>" "<title with *highlight*>" "<sub>" [scene]
-scene: factory (line-art factory + phone dashboard) | cash (phone with cash alert) | ask (AI chat bubbles)"""
+scene: factory | cash | ask (phone mock) | none (no phone; best with a real photo)
+[photo]: real photo background 1080x1920 (Pexels etc.; no line-art then). Nima prefers real photos."""
 import sys,html,re,os,json,subprocess,pathlib
 D=pathlib.Path(__file__).resolve().parent; out,tag,title,sub=sys.argv[1:5]; scene=sys.argv[5] if len(sys.argv)>5 else 'factory'
+photo=os.path.abspath(sys.argv[6]) if len(sys.argv)>6 else ''   # real photo background (e.g. Pexels), 1080x1920
 e=lambda s:re.sub(r'\*(.+?)\*',r'<em>\1</em>',html.escape(s))
 FACTORY='''<svg class="fac" viewBox="0 0 1080 520" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linejoin="round">
 <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#18F0A8" stop-opacity=".25"/><stop offset=".5" stop-color="#18F0A8"/><stop offset="1" stop-color="#1ED6E6" stop-opacity=".3"/></linearGradient></defs>
@@ -27,6 +29,8 @@ h.write_text(f'''<!doctype html><html><head><meta charset="utf-8"><style>
 body{{width:1080px;height:1920px;overflow:hidden;font-family:V;color:#fff;position:relative;contain:paint;
 background:radial-gradient(1100px 900px at 100% 10%,rgba(24,240,168,.22),transparent 60%),radial-gradient(1000px 900px at 0% 95%,rgba(30,214,230,.16),transparent 60%),linear-gradient(180deg,#03140F,#010806)}}
 body:before{{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(24,240,168,.16) 2px,transparent 2px);background-size:48px 48px;-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 70%)}}
+.photo{{position:absolute;inset:0;background:url("{photo}") center/cover;filter:saturate(1.05) contrast(1.08)}}
+.shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,9,7,.95) 0%,rgba(1,9,7,.9) 30%,rgba(1,9,7,.45) 50%,rgba(1,9,7,.1) 65%,rgba(1,9,7,.55) 85%,rgba(1,9,7,.95) 100%),radial-gradient(900px 700px at 0% 100%,rgba(24,240,168,.18),transparent 60%)}}
 .ring{{position:absolute;border-radius:50%;border:2px solid rgba(24,240,168,.14)}}
 .box{{position:absolute;left:84px;right:84px;top:300px;direction:rtl;text-align:right;z-index:2}}
 .tag{{display:inline-flex;align-items:center;gap:14px;font-size:34px;font-weight:800;color:#18F0A8;border:2px solid rgba(24,240,168,.5);background:rgba(24,240,168,.08);padding:10px 32px;border-radius:99px}}
@@ -49,9 +53,9 @@ box-shadow:0 0 0 2px #2F4440,0 60px 120px rgba(0,0,0,.7),0 0 120px rgba(24,240,1
 .br{{display:flex;align-items:center;gap:18px;font-size:46px;font-weight:900}}.br img{{width:88px;height:88px;border-radius:24px;box-shadow:0 0 40px rgba(24,240,168,.5)}}
 .url{{font-size:36px;font-weight:800;color:#02100B;background:linear-gradient(270deg,#18F0A8,#1ED6E6);padding:10px 30px;border-radius:99px;align-self:flex-start}}
 </style></head><body>
-<div class="ring" style="width:700px;height:700px;left:-300px;top:-250px"></div><div class="ring" style="width:1000px;height:1000px;left:-450px;top:-400px"></div>
+{'<div class="photo"></div><div class="shade"></div>' if photo else ''}<div class="ring" style="width:700px;height:700px;left:-300px;top:-250px"></div><div class="ring" style="width:1000px;height:1000px;left:-450px;top:-400px"></div>
 <div class="box"><span class="tag"><i></i>{html.escape(tag)}</span><h1>{e(title)}</h1><p>{e(sub)}</p></div>
-{FACTORY if scene=='factory' else ''}{PHONE[scene]}
+{FACTORY if scene=='factory' and not photo else ''}{PHONE.get(scene,'')}
 <div class="ft"><span class="br"><img src="logo.png">iQkara</span><span class="url">iqkara.ir</span></div></body></html>''')
 lib=os.environ.get('PW_LIB','/home/claude/iqora/tests/lib_pw.js')
 js=f"""const {{chromium}}=require({json.dumps(lib)});(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1080,height:1920}}}});

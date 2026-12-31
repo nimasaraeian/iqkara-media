@@ -18,7 +18,7 @@
 
 ## ریلز
 - ریلزهای آماده در video/. انتشار با Zapier `instagram_for_business_make_api_mutating_request`: POST graph.facebook.com/v21.0/<account>/media با body JSON {media_type:"REELS", video_url, share_to_feed:true, caption} → id؛ هر ۴۵ تا ۹۰ ثانیه GET /<id>?fields=status_code تا FINISHED؛ بعد POST /<account>/media_publish با creation_id. (ابزار publish_video زپیر با «still processing» شکست می‌خورد؛ قبل از تلاش دوباره با GET /<account>/media مطمئن شو دوبار منتشر نشده.)
-- هر ریلز حتماً کاور دارد (خواستهٔ نیما)، و کاور **طراحی‌شده** است، نه فریم ویدئو: `python3 tools/cover/design.py video/covers/<name>.jpg "<tag>" "<تیتر سؤالی با *هایلایت*>" "<یک خط>" <factory|cash|ask>`. همهٔ متن داخل کادر وسط ۱۰۸۰×۱۴۴۰ (برش شبکهٔ پروفایل). موقع ساخت container ریلز پارامتر `cover_url` = آدرس raw کاور را بفرست. کاور ریلز منتشرشده با API عوض نمی‌شود؛ فقط در اپ.
+- هر ریلز حتماً کاور دارد (خواستهٔ نیما): **عکس واقعی** (نه طرح خطی و نه فریم ویدئو) + تیتر + برند. عکس از Pexels (مجوز رایگان تجاری؛ دامنهٔ images.pexels.com مجاز است): `curl "https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&w=2600"` → برش عمودی ۱۰۸۰×۱۹۲۰ روی سوژه → `python3 tools/cover/design.py video/covers/<name>.jpg "<tag>" "<تیتر سؤالی با *هایلایت*>" "<یک خط>" none <bg.jpg>`. شمارهٔ عکس Pexels را در queue.json (photo) بنویس. همهٔ متن داخل کادر وسط ۱۰۸۰×۱۴۴۰. موقع ساخت container ریلز پارامتر `cover_url` = آدرس raw کاور. کاور ریلز منتشرشده با API عوض نمی‌شود؛ فقط در اپ.
 - موسیقی ساختهٔ کد و صدای گویندهٔ ماشینی نه (نیما رد کرد). ریلز ساخت خودمان بی‌صدا؛ نیما آهنگ را در اینستاگرام می‌گذارد.
 - سه پست در روز (حدود ۱۰، ۱۴ و ۱۹ تهران)، هر اجرا یک پست، فاصلهٔ دست‌کم ۳ ساعت. جمعه‌ها هم پست می‌رود. همیشه ۳ پست ready در صف بماند.
 

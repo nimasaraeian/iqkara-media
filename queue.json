@@ -31,6 +31,18 @@
    "time": "10:33",
    "media_id": "18175690570463880",
    "story_id": "18243352105324828"
+  },
+  {
+   "id": "reel-factory",
+   "type": "reel",
+   "file": "video/factory-cinematic.mp4",
+   "status": "published",
+   "date": "2026-12-31",
+   "time": "11:16",
+   "media_id": "18107977640047584",
+   "permalink": "https://www.instagram.com/reel/Dhmt-_ehx6c/",
+   "link": "iqkara.ir/smart-factory-management",
+   "counts_toward_daily": false
   }
  ]
 }

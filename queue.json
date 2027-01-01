@@ -98,6 +98,11 @@
    "id": "p9",
    "status": "ready",
    "link": "iqkara.ir/guides/daily-management-report"
+  },
+  {
+   "id": "p10",
+   "status": "ready",
+   "link": "iqkara.ir/integrations"
   }
  ]
 }

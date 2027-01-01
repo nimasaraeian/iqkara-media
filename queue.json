@@ -73,8 +73,12 @@
   },
   {
    "id": "p6",
-   "status": "ready",
-   "link": "iqkara.ir/guides/distribution-receivables-management"
+   "status": "published",
+   "link": "iqkara.ir/guides/distribution-receivables-management",
+   "date": "2027-01-01",
+   "time": "14:09",
+   "media_id": "17980318068181952",
+   "story_id": "18141926155763976"
   },
   {
    "id": "p7",
@@ -85,6 +89,11 @@
    "id": "p8",
    "status": "ready",
    "link": "iqkara.ir/inventory"
+  },
+  {
+   "id": "p9",
+   "status": "ready",
+   "link": "iqkara.ir/guides/daily-management-report"
   }
  ]
 }

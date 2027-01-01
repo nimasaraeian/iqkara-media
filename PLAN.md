@@ -39,7 +39,7 @@
 2. ~~سود روی کاغذ، پول در حساب نیست: فرق سود و نقدینگی با مثال فرضی
 3. ~~۳ نشانهٔ این‌که یک مشتری دارد بدحساب می‌شود (کم‌شدن خرید، دیرتر پرداختن، چک‌های دورتر)
 4. ~~ChatGPT یا دستیار مدیر؟ فرق جواب عمومی با جواب از دفتر شرکت
-5. کالای خوابیده = پول خوابیده: چطور پیدایش کنیم
+5. ~~کالای خوابیده = پول خوابیده: چطور پیدایش کنیم
 6. گزارش روزانهٔ مدیرعامل در ۵ خط: چه چیزی باید باشد
 7. چرا لازم نیست نرم‌افزار حسابداری را عوض کنید (اتصال فقط‌خواندنی)
 8. مدیریت هوشمند کارخانه: سفارش عقب‌افتاده، مواد رو به اتمام، سود هر سفارش
@@ -49,6 +49,7 @@
 12. یک هفته رایگان: از ثبت‌نام تا اولین گزارش چه می‌شود
 
 ## روش فنی
+- اگر ابزار publish_photo_s زپیر «Create media fail» داد، دستی با Graph API منتشر کن: هر اسلاید POST /<account>/media با image_url و is_carousel_item=true، بعد POST /<account>/media با body JSON {media_type:"CAROUSEL", children:"id1,id2,…", caption}، بعد media_publish. در output_hint بخواه «id دست‌نخورده به‌صورت رشته» وگرنه عدد بزرگ گرد می‌شود و id خراب است.
 - `posts/<id>.json` بنویس → `python3 tools/make.py <id>` (نیاز به مخزن iqora برای tests/lib_pw.js) → commit و push → چند ثانیه صبر → انتشار با Zapier
   (Instagram for Business، action `publish_media_v2`، connection و account در queue.json، media = آدرس‌های raw.githubusercontent.com/nimasaraeian/iqkara-media/main/ig/<id>_<n>.jpg).
 - بعد از انتشار، در queue.json وضعیت را `published` با تاریخ و media_id بنویس و push کن.

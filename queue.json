@@ -64,8 +64,12 @@
   },
   {
    "id": "p5",
-   "status": "ready",
-   "link": "iqkara.ir/manager-dashboard"
+   "status": "published",
+   "link": "iqkara.ir/manager-dashboard",
+   "date": "2027-01-01",
+   "time": "10:25",
+   "media_id": "18044751353707457",
+   "story_id": "18088027076759721"
   },
   {
    "id": "p6",
@@ -76,6 +80,11 @@
    "id": "p7",
    "status": "ready",
    "link": "iqkara.ir/guides/chatgpt-vs-ai-manager"
+  },
+  {
+   "id": "p8",
+   "status": "ready",
+   "link": "iqkara.ir/inventory"
   }
  ]
 }

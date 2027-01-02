@@ -91,8 +91,12 @@
   },
   {
    "id": "p8",
-   "status": "ready",
-   "link": "iqkara.ir/inventory"
+   "status": "published",
+   "link": "iqkara.ir/inventory",
+   "date": "2027-01-02",
+   "time": "10:12",
+   "media_id": "17963615874290861",
+   "story_id": "17884010178562891"
   },
   {
    "id": "p9",
@@ -103,6 +107,11 @@
    "id": "p10",
    "status": "ready",
    "link": "iqkara.ir/integrations"
+  },
+  {
+   "id": "p11",
+   "status": "ready",
+   "link": "iqkara.ir/smart-factory-management"
   }
  ]
 }

@@ -44,7 +44,7 @@
 7. ~~چرا لازم نیست نرم‌افزار حسابداری را عوض کنید (اتصال فقط‌خواندنی)
 8. ~~مدیریت هوشمند کارخانه: سفارش عقب‌افتاده، مواد رو به اتمام، سود هر سفارش
 9. ~~امنیت اطلاعات: پایگاه دادهٔ جدا، فقط‌خواندنی، دسترسی هر نفر
-10. KPI مدیرعامل: ۵ شاخصی که هر هفته باید نگاه کرد
+10. ~~KPI مدیرعامل: ۵ شاخصی که هر هفته باید نگاه کرد
 11. حسابداری هوشمند جای حسابدار را نمی‌گیرد؛ کارش را برای مدیر قابل فهم می‌کند
 12. یک هفته رایگان: از ثبت‌نام تا اولین گزارش چه می‌شود
 13. اکسل یا داشبورد مدیر؟ چرا گزارش اکسلی همیشه یک هفته عقب است
@@ -59,7 +59,7 @@
 22. دمو بدون ثبت‌نام: دستیار مدیر را در ۲ دقیقه ببینید
 
 ## روش فنی
-- اگر ابزار publish_photo_s زپیر «Create media fail» داد، دستی با Graph API منتشر کن: هر اسلاید POST /<account>/media با image_url و is_carousel_item=true، بعد POST /<account>/media با body JSON {media_type:"CAROUSEL", children:"id1,id2,…", caption}، بعد media_publish. در output_hint بخواه «id دست‌نخورده به‌صورت رشته» وگرنه عدد بزرگ گرد می‌شود و id خراب است.
+- اگر ابزار publish_photo_s زپیر «Create media fail» داد، دستی با Graph API منتشر کن: هر اسلاید POST /<account>/media با image_url و is_carousel_item=true، بعد POST /<account>/media با body JSON {media_type:"CAROUSEL", children:"id1,id2,…", caption}، بعد media_publish. در output_hint بخواه «id دست‌نخورده به‌صورت رشته» وگرنه عدد بزرگ گرد می‌شود و id خراب است. (راه مطمئن: `_save_result_to_file=true` و output_hint «بدنهٔ خام با tojson»؛ آن‌وقت id رشته برمی‌گردد.) خطای «Application request limit reached / action is blocked» در publish_photo_s گاهی با وجود انتشار می‌آید: قبل از تلاش دوباره با GET /<account>/media ببین منتشر شده یا نه.
 - `posts/<id>.json` بنویس → `python3 tools/make.py <id>` (نیاز به مخزن iqora برای tests/lib_pw.js) → commit و push → چند ثانیه صبر → انتشار با Zapier
   (Instagram for Business، action `publish_media_v2`، connection و account در queue.json، media = آدرس‌های raw.githubusercontent.com/nimasaraeian/iqkara-media/main/ig/<id>_<n>.jpg).
 - بعد از انتشار، در queue.json وضعیت را `published` با تاریخ و media_id بنویس و push کن.

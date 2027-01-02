@@ -1,117 +1,126 @@
 {
- "account": "17841479886108038",
- "connection_id": "02a7ac47-2b7e-8882-b91f-b09a91730e44",
- "posts": [
-  {
-   "id": "p3",
-   "status": "published",
-   "date": "2026-12-30",
-   "media_id": "18101001920668962"
-  },
-  {
-   "id": "p1",
-   "status": "published",
-   "date": "2026-12-31",
-   "time": "10:33",
-   "media_id": "18118049378185970",
-   "story_id": "18102632612676350"
-  },
-  {
-   "id": "p2",
-   "status": "published",
-   "date": "2026-12-31",
-   "time": "10:33",
-   "media_id": "18237239101330174",
-   "story_id": "18091718123710350"
-  },
-  {
-   "id": "p4",
-   "status": "published",
-   "date": "2026-12-31",
-   "time": "10:33",
-   "media_id": "18175690570463880",
-   "story_id": "18243352105324828"
-  },
-  {
-   "id": "reel-factory",
-   "type": "reel",
-   "file": "video/factory-cinematic.mp4",
-   "status": "replaced",
-   "date": "2026-12-31",
-   "time": "11:16",
-   "media_id": "18107977640047584",
-   "permalink": "https://www.instagram.com/reel/Dhmt-_ehx6c/",
-   "link": "iqkara.ir/smart-factory-management",
-   "counts_toward_daily": false,
-   "cover": "video/covers/factory-cinematic.jpg",
-   "photo": "pexels 1145434",
-   "cover_set": "manual in app (Nima)",
-   "note": "بدون کاور؛ نسخهٔ با کاور جایش منتشر شد — نیما در اپ حذفش کند"
-  },
-  {
-   "id": "reel-factory-v2",
-   "type": "reel",
-   "file": "video/factory-cinematic.mp4",
-   "cover": "video/covers/factory-cinematic.jpg",
-   "photo": "pexels 1145434",
-   "status": "published",
-   "date": "2026-12-31",
-   "time": "11:39",
-   "media_id": "18106188359399298",
-   "permalink": "https://www.instagram.com/reel/DhmwbUVvfrK/",
-   "link": "iqkara.ir/smart-factory-management",
-   "counts_toward_daily": false
-  },
-  {
-   "id": "p5",
-   "status": "published",
-   "link": "iqkara.ir/manager-dashboard",
-   "date": "2027-01-01",
-   "time": "10:25",
-   "media_id": "18044751353707457",
-   "story_id": "18088027076759721"
-  },
-  {
-   "id": "p6",
-   "status": "published",
-   "link": "iqkara.ir/guides/distribution-receivables-management",
-   "date": "2027-01-01",
-   "time": "14:09",
-   "media_id": "17980318068181952",
-   "story_id": "18141926155763976"
-  },
-  {
-   "id": "p7",
-   "status": "published",
-   "link": "iqkara.ir/guides/chatgpt-vs-ai-manager",
-   "date": "2027-01-01",
-   "time": "19:12",
-   "media_id": "18138542455756090",
-   "story_id": "18144700051652934"
-  },
-  {
-   "id": "p8",
-   "status": "published",
-   "link": "iqkara.ir/inventory",
-   "date": "2027-01-02",
-   "time": "10:12",
-   "media_id": "17963615874290861",
-   "story_id": "17884010178562891"
-  },
-  {
-   "id": "p9",
-   "status": "ready",
-   "link": "iqkara.ir/guides/daily-management-report"
-  },
-  {
-   "id": "p10",
-   "status": "ready",
-   "link": "iqkara.ir/integrations"
-  },
-  {
-   "id": "p11",
-   "status": "ready",
-   "link": "iqkara.ir/smart-factory-management"
-  }
- ]
+  "account": "17841479886108038",
+  "connection_id": "02a7ac47-2b7e-8882-b91f-b09a91730e44",
+  "posts": [
+    {
+      "id": "p3",
+      "status": "published",
+      "date": "2026-12-30",
+      "media_id": "18101001920668962"
+    },
+    {
+      "id": "p1",
+      "status": "published",
+      "date": "2026-12-31",
+      "time": "10:33",
+      "media_id": "18118049378185970",
+      "story_id": "18102632612676350"
+    },
+    {
+      "id": "p2",
+      "status": "published",
+      "date": "2026-12-31",
+      "time": "10:33",
+      "media_id": "18237239101330174",
+      "story_id": "18091718123710350"
+    },
+    {
+      "id": "p4",
+      "status": "published",
+      "date": "2026-12-31",
+      "time": "10:33",
+      "media_id": "18175690570463880",
+      "story_id": "18243352105324828"
+    },
+    {
+      "id": "reel-factory",
+      "type": "reel",
+      "file": "video/factory-cinematic.mp4",
+      "status": "replaced",
+      "date": "2026-12-31",
+      "time": "11:16",
+      "media_id": "18107977640047584",
+      "permalink": "https://www.instagram.com/reel/Dhmt-_ehx6c/",
+      "link": "iqkara.ir/smart-factory-management",
+      "counts_toward_daily": false,
+      "cover": "video/covers/factory-cinematic.jpg",
+      "photo": "pexels 1145434",
+      "cover_set": "manual in app (Nima)",
+      "note": "بدون کاور؛ نسخهٔ با کاور جایش منتشر شد — نیما در اپ حذفش کند"
+    },
+    {
+      "id": "reel-factory-v2",
+      "type": "reel",
+      "file": "video/factory-cinematic.mp4",
+      "cover": "video/covers/factory-cinematic.jpg",
+      "photo": "pexels 1145434",
+      "status": "published",
+      "date": "2026-12-31",
+      "time": "11:39",
+      "media_id": "18106188359399298",
+      "permalink": "https://www.instagram.com/reel/DhmwbUVvfrK/",
+      "link": "iqkara.ir/smart-factory-management",
+      "counts_toward_daily": false
+    },
+    {
+      "id": "p5",
+      "status": "published",
+      "link": "iqkara.ir/manager-dashboard",
+      "date": "2027-01-01",
+      "time": "10:25",
+      "media_id": "18044751353707457",
+      "story_id": "18088027076759721"
+    },
+    {
+      "id": "p6",
+      "status": "published",
+      "link": "iqkara.ir/guides/distribution-receivables-management",
+      "date": "2027-01-01",
+      "time": "14:09",
+      "media_id": "17980318068181952",
+      "story_id": "18141926155763976"
+    },
+    {
+      "id": "p7",
+      "status": "published",
+      "link": "iqkara.ir/guides/chatgpt-vs-ai-manager",
+      "date": "2027-01-01",
+      "time": "19:12",
+      "media_id": "18138542455756090",
+      "story_id": "18144700051652934"
+    },
+    {
+      "id": "p8",
+      "status": "published",
+      "link": "iqkara.ir/inventory",
+      "date": "2027-01-02",
+      "time": "10:12",
+      "media_id": "17963615874290861",
+      "story_id": "17884010178562891"
+    },
+    {
+      "id": "p9",
+      "status": "published",
+      "link": "iqkara.ir/guides/daily-management-report",
+      "date": "2027-01-02",
+      "time": "14:10",
+      "media_id": "18109526831552520",
+      "story_id": "18447507691177137"
+    },
+    {
+      "id": "p10",
+      "status": "ready",
+      "link": "iqkara.ir/integrations"
+    },
+    {
+      "id": "p11",
+      "status": "ready",
+      "link": "iqkara.ir/smart-factory-management"
+    },
+    {
+      "id": "p12",
+      "status": "ready",
+      "link": "iqkara.ir/ai-accounting"
+    }
+  ]
 }
